@@ -28,7 +28,10 @@ for Qh in [5, 10, 20, 30, 40]:
 
 # System curve plot
 Qh = np.linspace(0, 45, 100)                      # 100 flows from 0 to 45 m3/h
-H = [system_head(q / 3600, pipe) for q in Qh]     # head at each flow
+# H = [system_head(q / 3600, pipe) for q in Qh]     # head at each flow4
+H = []
+for q in Qh:
+    H.append(system_head(q / 3600, pipe))
 
 plt.plot(Qh, H)
 plt.xlabel("Flow Q (m³/h)")

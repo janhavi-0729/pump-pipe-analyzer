@@ -29,6 +29,3 @@ def system_head(Q, p):
     h_friction = f * (p["L"] / p["D"]) * v**2 / (2 * G)
     h_minor = p["K_total"] * v**2 / (2 * G)
     return p["dz"] + h_friction + h_minor
-
-
-    
