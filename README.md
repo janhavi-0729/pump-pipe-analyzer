@@ -202,3 +202,5 @@ python edge_cases.py    # input checks
 | `day3_pumps.py` | Series and parallel pump comparison |
 | `validate.py` | Friction factor validation against Colebrook |
 | `edge_cases.py` | Input checks and clear error messages |
+
+~Janhavi Pawar
