@@ -10,9 +10,29 @@ data_H  = np.array([35, 33, 29, 22, 12])
 coeffs = np.polyfit(data_Qh, data_H, 2)
 
 
+# def find_operating_point(p):
+#     def gap(Qh):
+#         return np.polyval(coeffs, Qh) - system_head(Qh / 3600, p)
+#     Qh_op = brentq(gap, 0, 40)
+#     return Qh_op, np.polyval(coeffs, Qh_op)
+
+
 def find_operating_point(p):
     def gap(Qh):
         return np.polyval(coeffs, Qh) - system_head(Qh / 3600, p)
+
+    if gap(0) < 0:
+        raise ValueError(
+            f"Pump is too weak: its shut-off head ({np.polyval(coeffs, 0):.1f} m) "
+            f"is below the static lift ({p['dz']:.1f} m). No flow is possible."
+        )
+
+    if gap(40) > 0:
+        raise ValueError(
+            "Operating point is beyond the pump datasheet range (40 m3/h). "
+            "Choose a smaller pipe or a bigger pump."
+        )
+    
     Qh_op = brentq(gap, 0, 40)
     return Qh_op, np.polyval(coeffs, Qh_op)
 
@@ -24,7 +44,8 @@ weak_pump_case = {**pipe, "dz": 40.0}
 wide_pipe_case = {**pipe, "D": 0.12}
 
 
-for name, case in [("weak_pump_case", weak_pump_case),
+for name, case in [("normal_case", pipe),
+                   ("weak_pump_case", weak_pump_case),
                    ("wide_pipe_case", wide_pipe_case)]:
     try:
         print(name, "->", find_operating_point(case))
